@@ -25,9 +25,6 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 final class DialogDetalheRoteirizacao extends Dialog {
-    private record Parada(int ordem, Endereco endereco, String distanciaAteProxima) {
-    }
-
     DialogDetalheRoteirizacao(Roteirizacao roteirizacao, List<Endereco> enderecosRota, Map<DistanciaId, Double> distanciasPorTrecho) {
         setHeaderTitle(String.format("Roteirização #%d · Rota %d", roteirizacao.getId(), roteirizacao.getRota().getId()));
         getHeader().add(new IndicadorStatusRoteirizacao(roteirizacao));
@@ -39,7 +36,8 @@ final class DialogDetalheRoteirizacao extends Dialog {
                 criarComparacaoDistancias(roteirizacao),
                 criarParametrosAlgoritmo(roteirizacao),
                 new H4("Ordem de visita da melhor rota"),
-                criarOrdemVisita(roteirizacao, enderecosRota, distanciasPorTrecho));
+                criarOrdemVisita(roteirizacao, enderecosRota, distanciasPorTrecho)
+        );
 
         conteudo.setPadding(false);
 
@@ -147,6 +145,9 @@ final class DialogDetalheRoteirizacao extends Dialog {
         Tooltip.forComponent(parametro).setText(dica);
 
         return parametro;
+    }
+
+    private record Parada(int ordem, Endereco endereco, String distanciaAteProxima) {
     }
 
     private Grid<Parada> criarOrdemVisita(Roteirizacao roteirizacao, List<Endereco> enderecosRota, Map<DistanciaId, Double> distanciasPorTrecho) {
