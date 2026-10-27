@@ -1,6 +1,5 @@
 package com.genetico.views;
 
-import com.genetico.enums.StatusRoteirizacao;
 import com.genetico.exception.SolicitacaoRoteirizacaoException;
 import com.genetico.model.Endereco;
 import com.genetico.model.Rota;
@@ -283,8 +282,10 @@ public class AlgoritmoGeneticoView extends VerticalLayout {
                 .stream());
 
         grid.addItemDoubleClickListener(evento -> {
-            if (evento.getItem().getStatus() == StatusRoteirizacao.CONCLUIDA) {
-                abrirDialogDetalheRoteirizacao(evento.getItem());
+            var roteirizacao = evento.getItem();
+
+            if (roteirizacao.estaConcluida()) {
+                abrirDialogDetalheRoteirizacao(roteirizacao);
             } else {
                 Notificacao.informacao("Os detalhes da rota só são exibidos para roteirizações concluídas");
             }
@@ -298,7 +299,7 @@ public class AlgoritmoGeneticoView extends VerticalLayout {
         botaoDetalhe.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_TERTIARY_INLINE);
         botaoDetalhe.setTooltipText("Ver detalhes");
         botaoDetalhe.setAriaLabel("Ver detalhes");
-        botaoDetalhe.setEnabled(roteirizacao.getStatus() == StatusRoteirizacao.CONCLUIDA);
+        botaoDetalhe.setEnabled(roteirizacao.estaConcluida());
 
         return botaoDetalhe;
     }

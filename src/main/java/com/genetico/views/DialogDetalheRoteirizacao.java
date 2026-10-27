@@ -198,9 +198,12 @@ final class DialogDetalheRoteirizacao extends Dialog {
     private Span criarLogradouroParada(Parada parada, int quantidadeParadas) {
         var logradouro = new Span(parada.endereco().getLogradouro());
 
-        if (parada.ordem() == 1) {
+        var primeiraParada = parada.ordem() == 1;
+        var ultimaParada = parada.ordem() == quantidadeParadas;
+
+        if (primeiraParada) {
             logradouro.add(criarMarcadorParada("Início"));
-        } else if (parada.ordem() == quantidadeParadas) {
+        } else if (ultimaParada) {
             logradouro.add(criarMarcadorParada("Fim"));
         }
 

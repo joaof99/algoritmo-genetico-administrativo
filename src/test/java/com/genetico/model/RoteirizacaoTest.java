@@ -8,7 +8,9 @@ import java.time.Instant;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class RoteirizacaoTest {
     @Test
@@ -70,5 +72,43 @@ class RoteirizacaoTest {
         roteirizacao.falhar("a".repeat(600), Instant.parse("2026-10-13T20:05:00Z"));
 
         assertEquals(500, roteirizacao.getMensagemErro().length());
+    }
+
+    @Test
+    @DisplayName("Roteirização concluída deve informar que está concluída")
+    void roteirizacaoConcluidaDeveInformarQueEstaConcluida() {
+        var roteirizacao = new Roteirizacao
+                .Builder()
+                .build();
+
+        var melhorFitnessPopulacaoInicial = 1500.2;
+        var melhorFitnessPopulacaoFinal = 1234.5;
+        var melhorRota = List.of(30, 10, 20);
+        var melhoresFitnessPorGeracao = List.of(melhorFitnessPopulacaoInicial, melhorFitnessPopulacaoFinal);
+        var dataFim = Instant.parse("2026-10-13T20:05:00Z");
+
+        roteirizacao.concluir(melhorFitnessPopulacaoInicial, melhorFitnessPopulacaoFinal, melhorRota, melhoresFitnessPorGeracao, dataFim);
+
+        assertTrue(roteirizacao.estaConcluida());
+    }
+
+    @Test
+    @DisplayName("Roteirização em andamento não deve informar que está concluída")
+    void roteirizacaoEmAndamentoNaoDeveInformarQueEstaConcluida() {
+        var roteirizacao = new Roteirizacao
+                .Builder()
+                .build();
+
+        assertFalse(roteirizacao.estaConcluida());
+    }
+
+    @Test
+    @DisplayName("Roteirização com falha não deve informar que está concluída")
+    void roteirizacaoComFalhaNaoDeveInformarQueEstaConcluida() {
+        var roteirizacao = new Roteirizacao.Builder().build();
+
+        roteirizacao.falhar("Erro", Instant.parse("2026-10-13T20:05:00Z"));
+
+        assertFalse(roteirizacao.estaConcluida());
     }
 }

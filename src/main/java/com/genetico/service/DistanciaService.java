@@ -92,7 +92,12 @@ public class DistanciaService {
         var quantidadeTrechos = idsEnderecosEmOrdem.size() - 1;
 
         var distanciasIds = IntStream.range(0, quantidadeTrechos)
-                .mapToObj(indice -> new DistanciaId(idsEnderecosEmOrdem.get(indice), idsEnderecosEmOrdem.get(indice + 1)))
+                .mapToObj(indice -> {
+                    var idEnderecoParadaAtual = idsEnderecosEmOrdem.get(indice);
+                    var idEnderecoProximaParada = idsEnderecosEmOrdem.get(indice + 1);
+
+                    return new DistanciaId(idEnderecoParadaAtual, idEnderecoProximaParada);
+                })
                 .toList();
 
         var distanciasEntreParadas = distanciaRepository.findAllById(distanciasIds);

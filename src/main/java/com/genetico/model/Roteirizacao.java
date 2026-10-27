@@ -87,6 +87,10 @@ public class Roteirizacao {
         this.status = StatusRoteirizacao.FALHA;
     }
 
+    public boolean estaConcluida() {
+        return status == StatusRoteirizacao.CONCLUIDA;
+    }
+
     private void validarEmAndamento() {
         if (status != StatusRoteirizacao.EM_ANDAMENTO) {
             throw new RoteirizacaoFinalizadaException(id);
