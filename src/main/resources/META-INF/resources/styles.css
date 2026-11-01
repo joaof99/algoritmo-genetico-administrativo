@@ -196,3 +196,15 @@
     background: var(--lumo-primary-color-10pct);
     color: var(--lumo-primary-text-color);
 }
+
+.contador-enderecos {
+    padding: var(--lumo-space-xs) var(--lumo-space-s);
+    border-radius: var(--lumo-border-radius-l);
+    background: var(--lumo-primary-color-10pct);
+    color: var(--lumo-primary-text-color);
+    font-size: var(--lumo-font-size-s);
+}
+
+#contador-enderecos-selecionados {
+    margin-right: auto;
+}
