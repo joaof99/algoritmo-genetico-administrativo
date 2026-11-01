@@ -32,6 +32,15 @@ public interface RotaRepository extends JpaRepository<Rota, Integer> {
     List<Integer> buscarIdsMaisRecentes(Pageable pagina);
 
     @Query("""
+    SELECT DISTINCT r.id
+    FROM Rota r
+    JOIN r.enderecos e
+    WHERE LOWER(e.logradouro) LIKE LOWER(CONCAT('%', :logradouro, '%'))
+    ORDER BY r.id DESC
+""")
+    List<Integer> buscarIdsMaisRecentesPorLogradouro(String logradouro, Pageable pagina);
+
+    @Query("""
     SELECT DISTINCT r
     FROM Rota r
     JOIN FETCH r.enderecos
