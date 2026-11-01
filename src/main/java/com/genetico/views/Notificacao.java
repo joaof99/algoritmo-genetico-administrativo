@@ -3,21 +3,21 @@ package com.genetico.views;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.notification.NotificationVariant;
 
-final class Notificacao {
+public final class Notificacao {
     private static final int DURACAO_EM_MILISSEGUNDOS = 4500;
 
     private Notificacao() {
     }
 
-    static void sucesso(String mensagem) {
+    public static void sucesso(String mensagem) {
         exibir(mensagem, NotificationVariant.LUMO_SUCCESS);
     }
 
-    static void erro(String mensagem) {
+    public static void erro(String mensagem) {
         exibir(mensagem, NotificationVariant.LUMO_ERROR);
     }
 
-    static void informacao(String mensagem) {
+    public static void informacao(String mensagem) {
         exibir(mensagem, NotificationVariant.LUMO_CONTRAST);
     }
 
