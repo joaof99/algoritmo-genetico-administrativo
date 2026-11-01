@@ -28,8 +28,10 @@ public class RotaService {
         return rotaRepository.buscarPorIdComEnderecos(id);
     }
 
-    public List<Rota> buscarPaginaComEnderecos(Pageable pagina) {
-        var idsRotas = rotaRepository.buscarIdsMaisRecentes(pagina);
+    public List<Rota> buscarPaginaComEnderecos(String logradouro, Pageable pagina) {
+        var idsRotas = logradouro.isBlank()
+                ? rotaRepository.buscarIdsMaisRecentes(pagina)
+                : rotaRepository.buscarIdsMaisRecentesPorLogradouro(logradouro, pagina);
 
         if (idsRotas.isEmpty()) {
             return List.of();

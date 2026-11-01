@@ -51,7 +51,25 @@ class RotaServiceTest {
         when(rotaRepository.buscarPorIdsComEnderecos(List.of(9, 8)))
                 .thenReturn(rotas);
 
-        var rotasDaPagina = rotaService.buscarPaginaComEnderecos(pagina);
+        var rotasDaPagina = rotaService.buscarPaginaComEnderecos("", pagina);
+
+        assertEquals(rotas, rotasDaPagina);
+    }
+
+    @Test
+    @DisplayName("Deve buscar as rotas da página que passam pelo logradouro informado")
+    void deveBuscarRotasDaPaginaQuePassamPeloLogradouroInformado() {
+        var pagina = PageRequest.of(0, 50);
+        var rotas = List.of(new Rota());
+        var rotaService = new RotaService(rotaRepository);
+
+        when(rotaRepository.buscarIdsMaisRecentesPorLogradouro("Paulina", pagina))
+                .thenReturn(List.of(7));
+
+        when(rotaRepository.buscarPorIdsComEnderecos(List.of(7)))
+                .thenReturn(rotas);
+
+        var rotasDaPagina = rotaService.buscarPaginaComEnderecos("Paulina", pagina);
 
         assertEquals(rotas, rotasDaPagina);
     }
@@ -65,7 +83,7 @@ class RotaServiceTest {
         when(rotaRepository.buscarIdsMaisRecentes(pagina))
                 .thenReturn(List.of());
 
-        var rotasDaPagina = rotaService.buscarPaginaComEnderecos(pagina);
+        var rotasDaPagina = rotaService.buscarPaginaComEnderecos("", pagina);
 
         assertTrue(rotasDaPagina.isEmpty());
         verify(rotaRepository, never()).buscarPorIdsComEnderecos(anyList());
