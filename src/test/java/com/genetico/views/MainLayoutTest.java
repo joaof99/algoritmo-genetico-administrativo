@@ -1,5 +1,8 @@
 package com.genetico.views;
 
+import com.genetico.views.endereco.EnderecoView;
+import com.genetico.views.rota.RotaView;
+import com.genetico.views.roteirizacao.AlgoritmoGeneticoView;
 import com.github.mvysny.kaributesting.v10.MockVaadin;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
