@@ -1,4 +1,4 @@
-package com.genetico.views;
+package com.genetico.views.roteirizacao;
 
 import com.genetico.exception.SolicitacaoRoteirizacaoException;
 import com.genetico.model.DistanciaId;

@@ -1,4 +1,4 @@
-package com.genetico.views;
+package com.genetico.views.roteirizacao;
 
 import com.genetico.exception.SolicitacaoRoteirizacaoException;
 import com.genetico.model.Endereco;
@@ -8,6 +8,8 @@ import com.genetico.service.AlgoritmoGeneticoService;
 import com.genetico.service.DistanciaService;
 import com.genetico.service.RotaService;
 import com.genetico.service.RoteirizacaoService;
+import com.genetico.views.MainLayout;
+import com.genetico.views.Notificacao;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;

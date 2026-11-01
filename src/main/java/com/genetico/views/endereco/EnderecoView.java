@@ -1,9 +1,11 @@
-package com.genetico.views;
+package com.genetico.views.endereco;
 
 import com.genetico.api.IntegracaoLocationIQAPI;
 import com.genetico.api.IntegracaoLocationIQAPIException;
 import com.genetico.model.Endereco;
 import com.genetico.service.EnderecoService;
+import com.genetico.views.MainLayout;
+import com.genetico.views.Notificacao;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;

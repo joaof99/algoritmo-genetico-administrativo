@@ -1,4 +1,4 @@
-package com.genetico.views;
+package com.genetico.views.roteirizacao;
 
 import com.genetico.model.Roteirizacao;
 import com.vaadin.flow.component.html.Span;

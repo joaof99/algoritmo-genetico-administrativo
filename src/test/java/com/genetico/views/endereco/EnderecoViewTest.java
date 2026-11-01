@@ -1,4 +1,4 @@
-package com.genetico.views;
+package com.genetico.views.endereco;
 
 import com.genetico.api.IntegracaoLocationIQAPI;
 import com.genetico.model.CoordenadaGeografica;
