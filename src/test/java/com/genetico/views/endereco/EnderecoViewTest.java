@@ -16,6 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -23,6 +24,7 @@ import java.util.ArrayList;
 
 import static com.github.mvysny.kaributesting.v10.GridKt._size;
 import static com.github.mvysny.kaributesting.v10.LocatorJ.*;
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -39,6 +41,7 @@ class EnderecoViewTest {
 
     private TextField numero;
     private TextField logradouro;
+    private TextField complemento;
     private TextField bairro;
     private TextField cep;
     private ComboBox<String> uf;
@@ -60,6 +63,9 @@ class EnderecoViewTest {
 
         logradouro = _get(TextField.class, spec -> spec.withId("txt-form-cadastro-logradouro"));
         logradouro.setValue("Endereco Teste");
+
+        complemento = _get(TextField.class, spec -> spec.withId("txt-form-cadastro-complemento"));
+        complemento.setValue("Apto 42");
 
         bairro = _get(TextField.class, spec -> spec.withId("txt-form-cadastro-bairro"));
         bairro.setValue("Norte");
@@ -94,6 +100,42 @@ class EnderecoViewTest {
         verify(enderecoService, times(1)).salvar(any(Endereco.class));
         var quantidadeItensGrid = _size(_get(Grid.class, spec -> spec.withId("grid-enderecos")));
         assertEquals(1, quantidadeItensGrid);
+    }
+
+    @Test
+    @DisplayName("Endereço deve ser salvo com todos os valores informados no formulário")
+    void enderecoDeveSerSalvoComTodosOsValoresInformadosNoFormulario() {
+        when(enderecoService.salvar(any()))
+                .thenReturn(new Endereco());
+
+        logradouro.setValue("Rua São Pedro");
+        numero.setValue("1388");
+        complemento.setValue("Bloco B");
+        bairro.setValue("Centro");
+        cep.setValue("18460-000");
+        cidade.setValue("Itararé");
+        uf.setValue("PR");
+        latitude.setValue(-24.1);
+        longitude.setValue(-49.3);
+
+        _click(_get(Button.class, spec -> spec.withText("Cadastrar endereço")));
+
+        var enderecoCaptor = ArgumentCaptor.forClass(Endereco.class);
+        verify(enderecoService).salvar(enderecoCaptor.capture());
+
+        var enderecoSalvo = enderecoCaptor.getValue();
+
+        assertAll(
+                () -> assertEquals("Rua São Pedro", enderecoSalvo.getLogradouro()),
+                () -> assertEquals("1388", enderecoSalvo.getNumero()),
+                () -> assertEquals("Bloco B", enderecoSalvo.getComplemento()),
+                () -> assertEquals("Centro", enderecoSalvo.getBairro()),
+                () -> assertEquals("18460-000", enderecoSalvo.getCep()),
+                () -> assertEquals("Itararé", enderecoSalvo.getCidade()),
+                () -> assertEquals("PR", enderecoSalvo.getUf()),
+                () -> assertEquals(-24.1, enderecoSalvo.getLatitude()),
+                () -> assertEquals(-49.3, enderecoSalvo.getLongitude())
+        );
     }
 
     @Test

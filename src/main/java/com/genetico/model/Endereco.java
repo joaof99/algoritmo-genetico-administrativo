@@ -82,6 +82,14 @@ public class Endereco {
         return numero;
     }
 
+    public void setComplemento(String complemento) {
+        this.complemento = complemento;
+    }
+
+    public String getComplemento() {
+        return complemento;
+    }
+
     public void setBairro(String bairro) {
         this.bairro = bairro;
     }

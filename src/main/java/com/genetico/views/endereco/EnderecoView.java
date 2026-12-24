@@ -230,6 +230,7 @@ public class EnderecoView extends VerticalLayout {
 
         grid.addColumn(Endereco::getLogradouro).setHeader("Logradouro");
         grid.addColumn(Endereco::getNumero).setHeader("Número");
+        grid.addColumn(Endereco::getComplemento).setHeader("Complemento");
         grid.addColumn(Endereco::getBairro).setHeader("Bairro");
         grid.addColumn(Endereco::getCep).setHeader("CEP");
         grid.addColumn(Endereco::getCidade).setHeader("Cidade");
