@@ -101,6 +101,20 @@ class DialogSelecaoEnderecosTest {
     }
 
     @Test
+    @DisplayName("Desmarcar todos deve manter selecionados os endereços ocultos pelo filtro")
+    void desmarcarTodosDeveManterSelecionadosEnderecosOcultosPeloFiltro() {
+        var enderecosRota = List.of(enderecoSaoPedro, enderecoAtlantica);
+        Consumer<List<Endereco>> aoConfirmar = enderecos -> {};
+        var dialogSelecaoEnderecos = new DialogSelecaoEnderecos(enderecosDisponiveis, enderecosRota, aoConfirmar);
+        dialogSelecaoEnderecos.open();
+
+        _get(TextField.class, spec -> spec.withId("txt-filtro-logradouro")).setValue("Atlântica");
+        buscarGridSelecaoEnderecos().deselectAll();
+
+        assertEquals(Set.of(enderecoSaoPedro), buscarGridSelecaoEnderecos().getSelectedItems());
+    }
+
+    @Test
     @DisplayName("Clicar na linha de um endereço não selecionado deve selecioná-lo")
     void clicarNaLinhaDeUmEnderecoNaoSelecionadoDeveSelecionaLo() {
         var enderecosRota = List.<Endereco>of();
